@@ -12,37 +12,48 @@
 
 <section id="auth-screen" class="auth-screen page-shell">
     <div class="auth-hero card reveal">
-        <p class="eyebrow">Secure Access</p>
-        <h1>MiNiZeSh Network Login</h1>
-        <p class="lead">Sign in to manage servers, or request an account if you do not have one yet.</p>
+        <div class="auth-top-controls">
+            <div class="language-switch">
+                <label for="language-select-auth" data-i18n="language_label">Language</label>
+                <select id="language-select-auth" class="language-select" aria-label="Language selector">
+                    <option value="en">EN</option>
+                    <option value="nl">NL</option>
+                    <option value="fr">FR</option>
+                    <option value="de">DE</option>
+                </select>
+            </div>
+        </div>
+        <p class="eyebrow" data-i18n="secure_access">Secure Access</p>
+        <h1 data-i18n="login_title">MiNiZeSh Network Login</h1>
+        <p class="lead" data-i18n="login_lead">Sign in to manage servers, or request an account if you do not have one yet.</p>
     </div>
 
     <div class="auth-grid">
         <form id="login-form" class="auth-card card reveal delay-1">
-            <h2>Sign in</h2>
+            <h2 data-i18n="sign_in">Sign in</h2>
             <label class="field">
-                <span>Username</span>
+                <span data-i18n="username">Username</span>
                 <input type="text" name="username" autocomplete="username" required>
             </label>
             <label class="field">
-                <span>Password</span>
+                <span data-i18n="password">Password</span>
                 <input type="password" name="password" autocomplete="current-password" required>
             </label>
-            <button class="button button-primary" type="submit">Login</button>
+            <button class="button button-primary" type="submit" data-i18n="login">Login</button>
         </form>
 
         <form id="request-form" class="auth-card card reveal delay-2">
-            <h2>Request account</h2>
-            <p class="auth-note">The first approved account becomes the initial admin so the system can be started.</p>
+            <h2 data-i18n="request_account">Request account</h2>
+            <p class="auth-note" data-i18n="first_admin_note">The first approved account becomes the initial admin so the system can be started.</p>
             <label class="field">
-                <span>Username</span>
+                <span data-i18n="username">Username</span>
                 <input type="text" name="username" autocomplete="username" required>
             </label>
             <label class="field">
-                <span>Password</span>
+                <span data-i18n="password">Password</span>
                 <input type="password" name="password" autocomplete="new-password" required>
             </label>
-            <button class="button button-secondary" type="submit">Send request</button>
+            <button class="button button-secondary" type="submit" data-i18n="send_request">Send request</button>
         </form>
     </div>
 
@@ -52,12 +63,21 @@
 <main id="app-shell" class="page-shell is-hidden">
     <div class="app-toolbar card reveal">
         <div>
-            <p class="eyebrow">Signed in</p>
+            <p class="eyebrow" data-i18n="signed_in">Signed in</p>
             <strong id="current-user-name">Guest</strong>
         </div>
         <div style="display: flex; gap: 1rem; align-items: center;">
-            <a id="admin-link" href="/admin-dashboard" class="button button-secondary" style="display: none;">Admin Dashboard</a>
-            <button id="logout-button" class="button button-secondary" type="button">Logout</button>
+            <div class="language-switch">
+                <label for="language-select-app" data-i18n="language_label">Language</label>
+                <select id="language-select-app" class="language-select" aria-label="Language selector">
+                    <option value="en">EN</option>
+                    <option value="nl">NL</option>
+                    <option value="fr">FR</option>
+                    <option value="de">DE</option>
+                </select>
+            </div>
+            <a id="admin-link" href="/admin-dashboard" class="button button-secondary" style="display: none;" data-i18n="admin_dashboard">Admin Dashboard</a>
+            <button id="logout-button" class="button button-secondary" type="button" data-i18n="logout">Logout</button>
         </div>
     </div>
 
@@ -65,25 +85,25 @@
         <div class="hero-copy reveal">
             <p class="eyebrow">Simlab 1</p>
             <h1>MiNiZeSh Network</h1>
-            <p class="lead">A clean overview of our network, where you can quickly access and monitor all connected devices.</p>
+            <p class="lead" data-i18n="hero_lead">A clean overview of our network, where you can quickly access and monitor all connected devices.</p>
             <div class="hero-actions">
-                <a class="button button-primary" href="#servers">Explore servers</a>
+                <a class="button button-primary" href="#servers" data-i18n="explore_servers">Explore servers</a>
                 <button class="button button-secondary theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark mode</button>
             </div>
         </div>
         <div class="hero-panel reveal delay-1">
             <div class="status-ring">
                 <span>5</span>
-                <small>active nodes</small>
+                <small data-i18n="active_nodes">active nodes</small>
             </div>
         </div>
     </section>
 
     <section id="network" class="servers-section card">
         <div class="section-heading reveal">
-            <p class="eyebrow">Network</p>
-            <h2>Network Overview</h2>
-            <p>Switches, routers and core network devices.</p>
+            <p class="eyebrow" data-i18n="network">Network</p>
+            <h2 data-i18n="network_overview">Network Overview</h2>
+            <p data-i18n="network_overview_desc">Switches, routers and core network devices.</p>
         </div>
 
         <div class="server-grid">
@@ -102,7 +122,7 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <span class="server-link muted">Internal only</span>
+                <span class="server-link muted" data-i18n="internal_only">Internal only</span>
             </article>
 
             <article class="server-card network-card reveal delay-1" data-ip="192.168.0.2" data-group="network">
@@ -120,7 +140,7 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <span class="server-link muted">Internal only</span>
+                <span class="server-link muted" data-i18n="internal_only">Internal only</span>
             </article>
 
             <article class="server-card network-card reveal delay-1" data-ip="192.168.0.100" data-group="network">
@@ -138,20 +158,20 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <span class="server-link muted">Internal only</span>
+                <span class="server-link muted" data-i18n="internal_only">Internal only</span>
             </article>
         </div>
     </section>
 
     <section id="servers" class="servers-section card">
         <div class="section-heading reveal">
-            <p class="eyebrow">Servers</p>
-            <h2>Server Overview</h2>
-            <p>Explore and manage all connected servers from this centralized location.</p>
+            <p class="eyebrow" data-i18n="servers">Servers</p>
+            <h2 data-i18n="server_overview">Server Overview</h2>
+            <p data-i18n="server_overview_desc">Explore and manage all connected servers from this centralized location.</p>
             <div class="filter-bar" role="tablist" aria-label="Server filters">
-                <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-                <button class="filter-button" type="button" data-filter="online" aria-pressed="false">Public</button>
-                <button class="filter-button" type="button" data-filter="internal" aria-pressed="false">Internal only</button>
+                <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="all">All</button>
+                <button class="filter-button" type="button" data-filter="online" aria-pressed="false" data-i18n="public">Public</button>
+                <button class="filter-button" type="button" data-filter="internal" aria-pressed="false" data-i18n="internal_only">Internal only</button>
             </div>
         </div>
 
@@ -171,7 +191,7 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <a class="server-link" href="http://192.168.0.200:8006" target="_blank" rel="noopener noreferrer">Open console</a>
+                <a class="server-link" href="http://192.168.0.200:8006" target="_blank" rel="noopener noreferrer" data-i18n="open_console">Open console</a>
             </article>
 
             <article class="server-card reveal delay-2" data-ip="192.168.0.201" data-group="internal">
@@ -189,7 +209,7 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <span class="server-link muted">Internal only</span>
+                <span class="server-link muted" data-i18n="internal_only">Internal only</span>
             </article>
 
             <article class="server-card reveal delay-3" data-ip="192.168.0.202" data-group="internal">
@@ -207,7 +227,7 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <span class="server-link muted">Internal only</span>
+                <span class="server-link muted" data-i18n="internal_only">Internal only</span>
             </article>
 
             <article class="server-card reveal delay-4" data-ip="192.168.0.203" data-group="online">
@@ -225,7 +245,7 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <a class="server-link" href="http://192.168.0.203/zabbix" target="_blank" rel="noopener noreferrer">Open dashboard</a>
+                <a class="server-link" href="http://192.168.0.203/zabbix" target="_blank" rel="noopener noreferrer" data-i18n="open_dashboard">Open dashboard</a>
             </article>
 
             <article class="server-card reveal delay-5" data-ip="192.168.0.204" data-group="online">
@@ -243,7 +263,7 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <a class="server-link" href="https://www.minizesh.test" target="_blank" rel="noopener noreferrer">Open site</a>
+                <a class="server-link" href="https://www.minizesh.test" target="_blank" rel="noopener noreferrer" data-i18n="open_site">Open site</a>
             </article>
         </div>
     </section>
@@ -251,7 +271,7 @@
 
     <footer class="site-footer">
         <div class="page-shell">
-            <p class="footer-text">• MiNiZeSh — v1.0 — © 2026 • </p>
+            <p class="footer-text" data-i18n="footer_text">• MiNiZeSh — v1.0 — © 2026 • </p>
         </div>
     </footer>
 

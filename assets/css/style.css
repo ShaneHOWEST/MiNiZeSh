@@ -129,6 +129,57 @@ a {
     margin-bottom: 1rem;
 }
 
+.auth-top-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.75rem;
+}
+
+.language-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.language-switch label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+
+.language-select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    -moz-appearance: menulist;
+    min-height: 2.3rem;
+    min-width: 4.6rem;
+    border-radius: 10px;
+    border: 1px solid rgba(16, 32, 51, 0.12);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--text);
+    padding: 0.45rem 0.65rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.language-select:hover {
+    border-color: rgba(3, 105, 161, 0.32);
+}
+
+.language-select:focus {
+    outline: none;
+    border-color: rgba(3, 105, 161, 0.45);
+    box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.14);
+}
+
+:root[data-theme="dark"] .language-select {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
 .auth-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
