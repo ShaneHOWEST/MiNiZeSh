@@ -79,9 +79,73 @@
         </div>
     </section>
 
+    <section id="network" class="servers-section card">
+        <div class="section-heading reveal">
+            <p class="eyebrow">Network</p>
+            <h2>Network Overview</h2>
+            <p>Switches, routers and core network devices.</p>
+        </div>
+
+        <div class="server-grid">
+            <article class="server-card network-card reveal delay-2" data-ip="192.168.0.1" data-group="network">
+                <div class="server-top">
+                    <span class="server-badge">Router</span>
+                    <span class="server-state online">Network</span>
+                </div>
+                <h3>192.168.0.1</h3>
+                <p>Cisco Router</p>
+                <p class="server-maintenance-note" hidden></p>
+                <div class="server-actions">
+                    <button class="button button-secondary test-connection" type="button">Test connection</button>
+                    <span class="connection-result" aria-live="polite"></span>
+                </div>
+                <div class="connection-bar is-idle" aria-hidden="true">
+                    <span class="connection-bar-fill"></span>
+                </div>
+                <span class="server-link muted">Internal only</span>
+            </article>
+
+            <article class="server-card network-card reveal delay-1" data-ip="192.168.0.2" data-group="network">
+                <div class="server-top">
+                    <span class="server-badge">Switch</span>
+                    <span class="server-state online">Network</span>
+                </div>
+                <h3>192.168.0.2</h3>
+                <p>Cisco Layer 2 switch</p>
+                <p class="server-maintenance-note" hidden></p>
+                <div class="server-actions">
+                    <button class="button button-secondary test-connection" type="button">Test connection</button>
+                    <span class="connection-result" aria-live="polite"></span>
+                </div>
+                <div class="connection-bar is-idle" aria-hidden="true">
+                    <span class="connection-bar-fill"></span>
+                </div>
+                <span class="server-link muted">Internal only</span>
+            </article>
+
+            <article class="server-card network-card reveal delay-1" data-ip="192.168.0.100" data-group="network">
+                <div class="server-top">
+                    <span class="server-badge">Access Point</span>
+                    <span class="server-state online">Network</span>
+                </div>
+                <h3>192.168.0.100</h3>
+                <p>Unifi Access Point</p>
+                <p class="server-maintenance-note" hidden></p>
+                <div class="server-actions">
+                    <button class="button button-secondary test-connection" type="button">Test connection</button>
+                    <span class="connection-result" aria-live="polite"></span>
+                </div>
+                <div class="connection-bar is-idle" aria-hidden="true">
+                    <span class="connection-bar-fill"></span>
+                </div>
+                <span class="server-link muted">Internal only</span>
+            </article>
+        </div>
+    </section>
+
     <section id="servers" class="servers-section card">
         <div class="section-heading reveal">
-            <p class="eyebrow">Quick Access</p>
+            <p class="eyebrow">Servers</p>
             <h2>Server Overview</h2>
             <p>Explore and manage all connected servers from this centralized location.</p>
             <div class="filter-bar" role="tablist" aria-label="Server filters">
@@ -99,6 +163,7 @@
                 </div>
                 <h3>192.168.0.200</h3>
                 <p>Virtualization platform</p>
+                <p class="server-maintenance-note" hidden></p>
                 <div class="server-actions">
                     <button class="button button-secondary test-connection" type="button">Test connection</button>
                     <span class="connection-result" aria-live="polite"></span>
@@ -116,6 +181,7 @@
                 </div>
                 <h3>192.168.0.201</h3>
                 <p>Domain Controller</p>
+                <p class="server-maintenance-note" hidden></p>
                 <div class="server-actions">
                     <button class="button button-secondary test-connection" type="button">Test connection</button>
                     <span class="connection-result" aria-live="polite"></span>
@@ -133,6 +199,7 @@
                 </div>
                 <h3>192.168.0.202</h3>
                 <p>File storage</p>
+                <p class="server-maintenance-note" hidden></p>
                 <div class="server-actions">
                     <button class="button button-secondary test-connection" type="button">Test connection</button>
                     <span class="connection-result" aria-live="polite"></span>
@@ -150,6 +217,7 @@
                 </div>
                 <h3>192.168.0.203</h3>
                 <p>Monitoring</p>
+                <p class="server-maintenance-note" hidden></p>
                 <div class="server-actions">
                     <button class="button button-secondary test-connection" type="button">Test connection</button>
                     <span class="connection-result" aria-live="polite"></span>
@@ -167,6 +235,7 @@
                 </div>
                 <h3>192.168.0.204</h3>
                 <p>Main website</p>
+                <p class="server-maintenance-note" hidden></p>
                 <div class="server-actions">
                     <button class="button button-secondary test-connection" type="button">Test connection</button>
                     <span class="connection-result" aria-live="polite"></span>
@@ -174,11 +243,17 @@
                 <div class="connection-bar is-idle" aria-hidden="true">
                     <span class="connection-bar-fill"></span>
                 </div>
-                <a class="server-link" href="http://192.168.0.204" target="_blank" rel="noopener noreferrer">Open site</a>
+                <a class="server-link" href="https://www.minizesh.test" target="_blank" rel="noopener noreferrer">Open site</a>
             </article>
         </div>
     </section>
 </main>
+
+    <footer class="site-footer">
+        <div class="page-shell">
+            <p class="footer-text">• MiNiZeSh — v1.0 — © 2026 • </p>
+        </div>
+    </footer>
 
 </body>
 </html>

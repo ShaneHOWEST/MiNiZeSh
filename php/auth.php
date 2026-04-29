@@ -28,6 +28,13 @@ function current_user(PDO $pdo): ?array
     return $user ?: null;
 }
 
+function maintenance_state(PDO $pdo): array
+{
+    $statement = $pdo->query('SELECT server_key, server_name, note, updated_at FROM server_maintenance ORDER BY server_name ASC');
+
+    return $statement->fetchAll();
+}
+
 $pdo = get_db_connection();
 $action = $_GET['action'] ?? $_POST['action'] ?? 'status';
 
@@ -38,6 +45,7 @@ if ($action === 'status') {
         'ok' => true,
         'authenticated' => $user !== null,
         'user' => $user,
+        'maintenance' => maintenance_state($pdo),
     ]);
 }
 

@@ -37,6 +37,41 @@ require_admin($pdo);
 
 $action = $_GET['action'] ?? $_POST['action'] ?? 'list';
 
+if ($action === 'maintenance-list') {
+    $statement = $pdo->query('SELECT server_key, server_name, note, updated_at FROM server_maintenance ORDER BY server_name ASC');
+
+    send_json([
+        'ok' => true,
+        'maintenance' => $statement->fetchAll(),
+    ]);
+}
+
+if ($action === 'maintenance-toggle') {
+    $data = json_decode(file_get_contents('php://input'), true) ?: [];
+    $serverKey = trim((string) ($data['server_key'] ?? ''));
+    $serverName = trim((string) ($data['server_name'] ?? ''));
+    $note = trim((string) ($data['note'] ?? 'Planned downtime'));
+    $isMaintenance = (bool) ($data['is_maintenance'] ?? false);
+
+    if ($serverKey === '' || $serverName === '') {
+        send_json(['ok' => false, 'error' => 'Server key and name are required.'], 400);
+    }
+
+    if ($isMaintenance) {
+        if ($note === '') {
+            $note = 'Planned downtime';
+        }
+
+        $statement = $pdo->prepare('INSERT INTO server_maintenance (server_key, server_name, note, updated_by) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE server_name = VALUES(server_name), note = VALUES(note), updated_by = VALUES(updated_by), updated_at = CURRENT_TIMESTAMP');
+        $statement->execute([$serverKey, $serverName, $note, (int) $_SESSION['user_id']]);
+    } else {
+        $statement = $pdo->prepare('DELETE FROM server_maintenance WHERE server_key = ?');
+        $statement->execute([$serverKey]);
+    }
+
+    send_json(['ok' => true]);
+}
+
 if ($action === 'delete-user') {
     $data = json_decode(file_get_contents('php://input'), true) ?: [];
     $userId = (int) ($data['user_id'] ?? 0);
@@ -71,7 +106,6 @@ if ($action === 'delete-user') {
     }
 }
 
-// List pending account requests
 if ($action === 'list') {
     $statement = $pdo->query('SELECT id, username, created_at FROM account_requests WHERE status = "pending" ORDER BY created_at DESC');
 
@@ -81,7 +115,6 @@ if ($action === 'list') {
     ]);
 }
 
-// Get all users with their roles
 if ($action === 'users') {
     $statement = $pdo->query('SELECT id, username, role, created_at FROM users ORDER BY created_at DESC');
 
@@ -91,7 +124,6 @@ if ($action === 'users') {
     ]);
 }
 
-// Change user role
 if ($action === 'change-role') {
     $data = json_decode(file_get_contents('php://input'), true);
     $userId = (int) ($data['user_id'] ?? 0);
@@ -111,7 +143,6 @@ if ($action === 'change-role') {
     }
 }
 
-// Approve or reject account requests
 $requestId = (int) ($_POST['id'] ?? json_decode(file_get_contents('php://input'), true)['request_id'] ?? 0);
 
 if ($requestId <= 0) {

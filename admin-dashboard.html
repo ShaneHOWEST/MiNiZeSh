@@ -177,6 +177,81 @@
             color: var(--muted);
         }
 
+        .maintenance-card {
+            background: var(--card-bg);
+            border: 1px solid var(--muted);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .maintenance-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .maintenance-info h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text);
+        }
+
+        .maintenance-meta {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .maintenance-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .maintenance-reason {
+            width: min(100%, 320px);
+            min-height: 2.5rem;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid var(--muted);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--text);
+            font: inherit;
+        }
+
+        .maintenance-reason:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .maintenance-actions .button {
+            min-height: 2.5rem;
+            padding: 0.65rem 1rem;
+        }
+
+        .maintenance-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            min-width: 70px;
+            text-align: center;
+            background: rgba(245, 158, 11, 0.16);
+            color: var(--accent-2);
+        }
+
+        :root[data-theme="dark"] .maintenance-badge {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+        }
+
         .role-selector {
             display: flex;
             align-items: center;
@@ -312,6 +387,7 @@
         <div class="admin-nav">
             <button class="nav-tab active" data-tab="requests">Account Requests</button>
             <button class="nav-tab" data-tab="users">User Management</button>
+            <button class="nav-tab" data-tab="maintenance">Maintenance</button>
         </div>
 
         <!-- Account Requests Section -->
@@ -333,12 +409,43 @@
                 </div>
             </div>
         </div>
+
+        <!-- Maintenance Section -->
+        <div id="maintenance" class="admin-section">
+            <h2 class="section-title">Network & Server Maintenance</h2>
+            <div id="maintenance-list" class="admin-grid">
+                <div class="empty-state">
+                    <p>Loading maintenance settings...</p>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
         const root = document.documentElement;
         const toggle = document.querySelector('.theme-toggle');
         const storageKey = 'network-theme';
+        const serverCatalog = [
+            { server_key: '192.168.0.2', server_name: 'Switch', note: 'Cisco Layer 2 switch' },
+            { server_key: '192.168.0.1', server_name: 'Router', note: 'Cisco Router' },
+            { server_key: '192.168.0.100', server_name: 'Access Point', note: 'Unifi Access Point' },
+            { server_key: '192.168.0.200', server_name: 'Proxmox', note: 'Virtualization platform' },
+            { server_key: '192.168.0.201', server_name: 'Domain Controller', note: 'Internal directory services' },
+            { server_key: '192.168.0.202', server_name: 'Fileserver', note: 'File storage and shares' },
+            { server_key: '192.168.0.203', server_name: 'Zabbix', note: 'Monitoring' },
+            { server_key: '192.168.0.204', server_name: 'Webserver', note: 'Main website' },
+        ];
+        const maintenanceDrafts = new Map();
+
+        const normalizeMaintenanceReason = (reason) => {
+            const text = (reason || '').trim();
+
+            if (!text) {
+                return 'Planned downtime';
+            }
+
+            return text.toLowerCase() === 'planned downtime' ? text : `${text}`;
+        };
 
         const applyTheme = (theme) => {
             root.dataset.theme = theme;
@@ -373,6 +480,7 @@
 
             loadAdminRequests();
             loadUsers();
+            loadMaintenance();
 
             document.querySelectorAll('.nav-tab').forEach(tab => {
                 tab.addEventListener('click', () => {
@@ -396,6 +504,10 @@
 
             if (tabName === 'requests') {
                 loadAdminRequests();
+            }
+
+            if (tabName === 'maintenance') {
+                loadMaintenance();
             }
         }
 
@@ -470,6 +582,87 @@
             } catch (error) {
                 console.error('Error loading users:', error);
                 document.getElementById('users-list').innerHTML = '<div class="empty-state"><p>Error loading users</p></div>';
+            }
+        }
+
+        async function loadMaintenance() {
+            try {
+                const response = await fetch('/php/admin.php?action=maintenance-list');
+                const data = await response.json();
+
+                const container = document.getElementById('maintenance-list');
+
+                if (!data.ok) {
+                    container.innerHTML = '<div class="empty-state"><p>Error loading maintenance settings</p></div>';
+                    return;
+                }
+
+                const activeMap = new Map((data.maintenance || []).map(entry => [entry.server_key, entry]));
+
+                container.innerHTML = serverCatalog.map(server => {
+                    const activeEntry = activeMap.get(server.server_key);
+                    const active = Boolean(activeEntry);
+                    const note = maintenanceDrafts.get(server.server_key) ?? activeEntry?.note ?? '';
+                    const displayReason = normalizeMaintenanceReason(activeEntry?.note);
+
+                    return `
+                        <div class="maintenance-card ${active ? 'is-active' : ''}">
+                            <div class="maintenance-info">
+                                <h3>${escapeHtml(server.server_name)}</h3>
+                                <p class="maintenance-meta">${escapeHtml(server.server_key)} · ${escapeHtml(server.note)}</p>
+                                <span class="maintenance-badge">${active ? 'Maintenance on' : 'Online'}</span>
+                                ${active ? `<p class="maintenance-meta">${escapeHtml(displayReason)}</p>` : ''}
+                            </div>
+                            <div class="maintenance-actions">
+                                <input class="maintenance-reason" type="text" value=${JSON.stringify(note)} placeholder="Planned downtime" data-server-key=${JSON.stringify(server.server_key)}>
+                                <button class="button button-secondary" type="button" onclick='toggleMaintenance(${JSON.stringify(server.server_key)}, ${JSON.stringify(server.server_name)}, this.closest(".maintenance-card").querySelector(".maintenance-reason").value, ${active ? 'false' : 'true'})'>${active ? 'Clear maintenance' : 'Mark maintenance'}</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.querySelectorAll('.maintenance-reason').forEach((input) => {
+                    input.addEventListener('input', () => {
+                        const serverKey = input.dataset.serverKey;
+                        maintenanceDrafts.set(serverKey, input.value);
+                    });
+                });
+            } catch (error) {
+                console.error('Error loading maintenance:', error);
+                document.getElementById('maintenance-list').innerHTML = '<div class="empty-state"><p>Error loading maintenance settings</p></div>';
+            }
+        }
+
+        async function toggleMaintenance(serverKey, serverName, reason, enableMaintenance) {
+            try {
+                const formattedReason = normalizeMaintenanceReason(reason);
+
+                const response = await fetch('/php/admin.php?action=maintenance-toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        server_key: serverKey,
+                        server_name: serverName,
+                        is_maintenance: enableMaintenance === true || enableMaintenance === 'true',
+                        note: formattedReason
+                    })
+                });
+                const data = await response.json();
+
+                if (data.ok) {
+                    if (!enableMaintenance) {
+                        maintenanceDrafts.delete(serverKey);
+                    } else {
+                        maintenanceDrafts.set(serverKey, formattedReason);
+                    }
+
+                    showStatus(enableMaintenance ? 'Maintenance enabled' : 'Maintenance cleared', 'success');
+                    loadMaintenance();
+                } else {
+                    showStatus(data.error || 'Failed to update maintenance', 'error');
+                }
+            } catch (error) {
+                showStatus('Error updating maintenance', 'error');
             }
         }
 
@@ -593,8 +786,19 @@
 
             if (activeSection.id === 'requests') {
                 loadAdminRequests();
+                return;
+            }
+
+            if (activeSection.id === 'maintenance') {
+                loadMaintenance();
             }
         }, 10000);
     </script>
+
+    <footer class="site-footer">
+        <div class="page-shell">
+            <p class="footer-text">• MiNiZeSh — v1.0 — © 2026 • </p>
+        </div>
+    </footer>
 </body>
 </html>

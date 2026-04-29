@@ -67,5 +67,15 @@ function get_db_connection(): PDO
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
     );
 
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS server_maintenance (
+            server_key VARCHAR(64) NOT NULL PRIMARY KEY,
+            server_name VARCHAR(128) NOT NULL,
+            note VARCHAR(255) NOT NULL DEFAULT "Planned downtime",
+            updated_by INT UNSIGNED NULL,
+            updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+    );
+
     return $pdo;
 }

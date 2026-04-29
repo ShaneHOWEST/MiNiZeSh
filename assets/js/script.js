@@ -12,9 +12,111 @@ const currentUserName = document.querySelector('#current-user-name');
 const testButtons = document.querySelectorAll('.test-connection');
 const filterButtons = document.querySelectorAll('.filter-button');
 const serverCards = document.querySelectorAll('.server-card');
-const serverGrid = document.querySelector('.server-grid');
+const serverGrids = document.querySelectorAll('.server-grid');
 
 let currentSessionUser = null;
+const maintenanceByKey = new Map();
+
+const cacheServerDefaults = () => {
+    serverCards.forEach((card) => {
+        const state = card.querySelector('.server-state');
+        const note = card.querySelector('.server-maintenance-note');
+
+        if (state && !card.dataset.defaultStateText) {
+            card.dataset.defaultStateText = state.textContent || '';
+            const defaultStateClass = [...state.classList].find((className) => className !== 'server-state');
+            card.dataset.defaultStateClass = defaultStateClass || '';
+        }
+
+        if (note && !card.dataset.defaultNoteText) {
+            card.dataset.defaultNoteText = note.textContent || '';
+        }
+    });
+};
+
+const applyMaintenanceState = (maintenanceEntries = []) => {
+    maintenanceByKey.clear();
+
+    maintenanceEntries.forEach((entry) => {
+        maintenanceByKey.set(entry.server_key, entry);
+    });
+
+    serverCards.forEach((card) => {
+        const key = card.dataset.ip;
+        const state = card.querySelector('.server-state');
+        const button = card.querySelector('.test-connection');
+        const link = card.querySelector('.server-link');
+        const note = card.querySelector('.server-maintenance-note');
+        const result = card.querySelector('.connection-result');
+        const bar = card.querySelector('.connection-bar');
+        const maintenanceEntry = maintenanceByKey.get(key);
+
+        if (maintenanceEntry) {
+            card.classList.add('is-maintenance');
+
+            if (state) {
+                state.textContent = 'Maintenance';
+                state.className = 'server-state maintenance';
+            }
+
+            if (button) {
+                button.disabled = true;
+            }
+
+            if (link) {
+                link.setAttribute('aria-disabled', 'true');
+            }
+
+            if (note) {
+                note.hidden = false;
+                note.textContent = maintenanceEntry.note || 'Planned downtime';
+            }
+
+            if (result) {
+                // Avoid duplicating the full maintenance reason in two places on the card.
+                // Show a short status in the connection result and keep the full reason
+                // in the dedicated maintenance note element.
+                setConnectionState(result, 'is-warning', 'Under maintenance');
+                card.classList.add('has-result');
+            }
+
+            if (bar) {
+                setConnectionBar(bar, 'is-warning');
+            }
+
+            return;
+        }
+
+        card.classList.remove('is-maintenance');
+
+        if (state) {
+            state.textContent = card.dataset.defaultStateText || state.textContent;
+            state.className = `server-state ${card.dataset.defaultStateClass || ''}`.trim();
+        }
+
+        if (button) {
+            button.disabled = false;
+        }
+
+        if (link) {
+            link.removeAttribute('aria-disabled');
+        }
+
+        if (note) {
+            note.hidden = true;
+            note.textContent = card.dataset.defaultNoteText || '';
+        }
+
+        if (result && !card.classList.contains('is-active')) {
+            card.classList.remove('has-result');
+            setConnectionState(result, '', '');
+        }
+
+        if (bar && !card.classList.contains('is-active')) {
+            setConnectionBar(bar, 'is-idle');
+        }
+    });
+};
 
 const applyTheme = (theme) => {
     root.dataset.theme = theme;
@@ -46,6 +148,8 @@ const setViewForSession = (session) => {
     if (currentUserName) {
         currentUserName.textContent = isAuthenticated ? `${currentSessionUser.username} (${currentSessionUser.role})` : 'Guest';
     }
+
+    applyMaintenanceState(session?.maintenance || []);
 };
 
 const fetchJson = async (url, options = {}) => {
@@ -91,6 +195,7 @@ const submitAuthForm = async (form, action) => {
 const savedTheme = localStorage.getItem(storageKey);
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
+cacheServerDefaults();
 applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
 
 toggle.addEventListener('click', () => {
@@ -195,7 +300,10 @@ const setFilter = (filter) => {
             .map((entry) => entry.card);
 
         orderedCards.forEach((card) => {
-            serverGrid.appendChild(card);
+            // Append each card back into its own section grid so network and servers remain separate
+            const section = card.closest('.servers-section');
+            const grid = section ? section.querySelector('.server-grid') : (serverGrids[0] || document.body);
+            grid.appendChild(card);
         });
     }
 
