@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MiNiZeSh Network</title>
+    <link rel="icon" type="image/png" href="assets/img/MiNiZeSh_logo_transparant.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+
+<section id="auth-screen" class="auth-screen page-shell">
+    <div class="auth-hero card reveal">
+        <p class="eyebrow">Secure Access</p>
+        <h1>MiNiZeSh Network Login</h1>
+        <p class="lead">Sign in to manage servers, or request an account if you do not have one yet.</p>
+    </div>
+
+    <div class="auth-grid">
+        <form id="login-form" class="auth-card card reveal delay-1">
+            <h2>Sign in</h2>
+            <label class="field">
+                <span>Username</span>
+                <input type="text" name="username" autocomplete="username" required>
+            </label>
+            <label class="field">
+                <span>Password</span>
+                <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+            <button class="button button-primary" type="submit">Login</button>
+        </form>
+
+        <form id="request-form" class="auth-card card reveal delay-2">
+            <h2>Request account</h2>
+            <p class="auth-note">The first approved account becomes the initial admin so the system can be started.</p>
+            <label class="field">
+                <span>Username</span>
+                <input type="text" name="username" autocomplete="username" required>
+            </label>
+            <label class="field">
+                <span>Password</span>
+                <input type="password" name="password" autocomplete="new-password" required>
+            </label>
+            <button class="button button-secondary" type="submit">Send request</button>
+        </form>
+    </div>
+
+    <p id="auth-message" class="auth-message" aria-live="polite"></p>
+</section>
+
+<main id="app-shell" class="page-shell is-hidden">
+    <div class="app-toolbar card reveal">
+        <div>
+            <p class="eyebrow">Signed in</p>
+            <strong id="current-user-name">Guest</strong>
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <a id="admin-link" href="/admin-dashboard" class="button button-secondary" style="display: none;">Admin Dashboard</a>
+            <button id="logout-button" class="button button-secondary" type="button">Logout</button>
+        </div>
+    </div>
+
+    <section class="hero card">
+        <div class="hero-copy reveal">
+            <p class="eyebrow">Simlab 1</p>
+            <h1>MiNiZeSh Network</h1>
+            <p class="lead">A clean overview of our network, where you can quickly access and monitor all connected devices.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#servers">Explore servers</a>
+                <button class="button button-secondary theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark mode</button>
+            </div>
+        </div>
+        <div class="hero-panel reveal delay-1">
+            <div class="status-ring">
+                <span>5</span>
+                <small>active nodes</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="servers" class="servers-section card">
+        <div class="section-heading reveal">
+            <p class="eyebrow">Quick Access</p>
+            <h2>Server Overview</h2>
+            <p>Explore and manage all connected servers from this centralized location.</p>
+            <div class="filter-bar" role="tablist" aria-label="Server filters">
+                <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-button" type="button" data-filter="online" aria-pressed="false">Public</button>
+                <button class="filter-button" type="button" data-filter="internal" aria-pressed="false">Internal only</button>
+            </div>
+        </div>
+
+        <div class="server-grid">
+            <article class="server-card reveal delay-1" data-ip="192.168.0.200" data-group="online">
+                <div class="server-top">
+                    <span class="server-badge">Proxmox</span>
+                    <span class="server-state online">Public</span>
+                </div>
+                <h3>192.168.0.200</h3>
+                <p>Virtualization platform</p>
+                <div class="server-actions">
+                    <button class="button button-secondary test-connection" type="button">Test connection</button>
+                    <span class="connection-result" aria-live="polite"></span>
+                </div>
+                <div class="connection-bar is-idle" aria-hidden="true">
+                    <span class="connection-bar-fill"></span>
+                </div>
+                <a class="server-link" href="http://192.168.0.200:8006" target="_blank" rel="noopener noreferrer">Open console</a>
+            </article>
+
+            <article class="server-card reveal delay-2" data-ip="192.168.0.201" data-group="internal">
+                <div class="server-top">
+                    <span class="server-badge">DC</span>
+                    <span class="server-state offline">Private</span>
+                </div>
+                <h3>192.168.0.201</h3>
+                <p>Domain Controller</p>
+                <div class="server-actions">
+                    <button class="button button-secondary test-connection" type="button">Test connection</button>
+                    <span class="connection-result" aria-live="polite"></span>
+                </div>
+                <div class="connection-bar is-idle" aria-hidden="true">
+                    <span class="connection-bar-fill"></span>
+                </div>
+                <span class="server-link muted">Internal only</span>
+            </article>
+
+            <article class="server-card reveal delay-3" data-ip="192.168.0.202" data-group="internal">
+                <div class="server-top">
+                    <span class="server-badge">Fileserver</span>
+                    <span class="server-state offline">Private</span>
+                </div>
+                <h3>192.168.0.202</h3>
+                <p>File storage</p>
+                <div class="server-actions">
+                    <button class="button button-secondary test-connection" type="button">Test connection</button>
+                    <span class="connection-result" aria-live="polite"></span>
+                </div>
+                <div class="connection-bar is-idle" aria-hidden="true">
+                    <span class="connection-bar-fill"></span>
+                </div>
+                <span class="server-link muted">Internal only</span>
+            </article>
+
+            <article class="server-card reveal delay-4" data-ip="192.168.0.203" data-group="online">
+                <div class="server-top">
+                    <span class="server-badge">Zabbix</span>
+                    <span class="server-state online">Public</span>
+                </div>
+                <h3>192.168.0.203</h3>
+                <p>Monitoring</p>
+                <div class="server-actions">
+                    <button class="button button-secondary test-connection" type="button">Test connection</button>
+                    <span class="connection-result" aria-live="polite"></span>
+                </div>
+                <div class="connection-bar is-idle" aria-hidden="true">
+                    <span class="connection-bar-fill"></span>
+                </div>
+                <a class="server-link" href="http://192.168.0.203/zabbix" target="_blank" rel="noopener noreferrer">Open dashboard</a>
+            </article>
+
+            <article class="server-card reveal delay-5" data-ip="192.168.0.204" data-group="online">
+                <div class="server-top">
+                    <span class="server-badge">Webserver</span>
+                    <span class="server-state online">Public</span>
+                </div>
+                <h3>192.168.0.204</h3>
+                <p>Main website</p>
+                <div class="server-actions">
+                    <button class="button button-secondary test-connection" type="button">Test connection</button>
+                    <span class="connection-result" aria-live="polite"></span>
+                </div>
+                <div class="connection-bar is-idle" aria-hidden="true">
+                    <span class="connection-bar-fill"></span>
+                </div>
+                <a class="server-link" href="http://192.168.0.204" target="_blank" rel="noopener noreferrer">Open site</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>
